@@ -1,8 +1,18 @@
 from typing import Literal
-from fastapi import FastAPI
+import os, secrets
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 app = FastAPI(title='EduSphere Learning Analytics', version='0.1.0')
+@app.middleware('http')
+async def authenticate(request: Request, call_next):
+    if request.url.path != '/health':
+        expected=os.getenv('SERVICE_TOKEN','')
+        supplied=request.headers.get('x-service-token','')
+        if not expected or not secrets.compare_digest(expected,supplied):
+            return JSONResponse({'error':'UNAUTHORIZED'},status_code=401)
+    return await call_next(request)
 
 class LearnerProgress(BaseModel):
     learner_id: str = Field(min_length=1)

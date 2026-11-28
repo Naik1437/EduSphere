@@ -6,6 +6,9 @@ services:
       NODE_ENV: production
       DATABASE_URL: postgresql://edusphere_msg2:edusphere_msg2_local_only@postgres:5432/edusphere_msg2
       JWT_SECRET: ${JWT_SECRET:?Set a unique JWT_SECRET of at least 32 characters}
+      SERVICE_TOKEN: ${SERVICE_TOKEN:?Set a unique service token}
+      ANALYTICS_URL: http://analytics:8002
+      GRADING_URL: http://grading:8001
     ports: ["127.0.0.1:4000:4000"]
     depends_on:
       postgres: {condition: service_healthy}
@@ -21,9 +24,13 @@ services:
       api: {condition: service_healthy}
   grading:
     build: {context: ./services/grading}
+    environment:
+      SERVICE_TOKEN: ${SERVICE_TOKEN:?Set a unique service token}
     expose: ["8001"]
   analytics:
     build: {context: ./services/analytics}
+    environment:
+      SERVICE_TOKEN: ${SERVICE_TOKEN:?Set a unique service token}
     expose: ["8002"]
   redis:
     image: redis:7-alpine
