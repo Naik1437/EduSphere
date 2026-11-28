@@ -11,11 +11,11 @@ Statuses: NOT STARTED, IMPLEMENTED, VERIFIED, BLOCKED, NOT APPLICABLE.
 | A05 | Python grading/content utilities | `services/grading/app.py`, `src/workflows.ts` | prior 4 pytest tests; service health 200 | NOT STARTED | Internal-token rubric endpoint added; full integration test and immutable rubric rules pending |
 | A06 | FastAPI analytics | `services/analytics/app.py`, `src/workflows.ts` | instructor PostgreSQL-to-FastAPI smoke; service health 200 | NOT STARTED | Partial analytics; expand test coverage and validate indicator semantics |
 | A07 | Progress and assessment engine | `src/domain/learning.ts` | `tests/learning.test.ts` | IMPLEMENTED | Requires persistence, deadlines and re-evaluation integration |
-| A08 | EdTech integrations | - | - | NOT STARTED | Message 3 |
+| A08 | EdTech integrations | `src/integrations.ts`, `src/worker.ts` | sandbox queue smoke persisted one notification | NOT STARTED | S3 provider not configured/tested; email/calendar are local simulations; payment is pending-only mock; video missing |
 | A09 | Docker LMS environment | `docker-compose.yml`, Dockerfiles | all images built; PostgreSQL/API/Redis healthy; frontend and Python health HTTP 200 | NOT STARTED | Worker functional jobs and health checks, clean reproducibility and security hardening pending |
 | A10 | Git/content governance | `.github/PULL_REQUEST_TEMPLATE.md`, `.github/CODEOWNERS`, `docs/MIGRATION_REVIEW.md` | local file review | NOT STARTED | Independent review, branch protection and version history pending |
 | A11 | CI/CD | `.github/workflows/ci.yml` | local file review | NOT STARTED | Partial workflow; remote CI, container scans and release gates pending |
 | A12 | Workflow testing | `tests/*` | local security regression tests | NOT STARTED | Full workflow suite in Message 4 |
-| A13 | API documentation | `docs/openapi.yaml` | file inspection | IMPLEMENTED | Expand in Message 3 |
+| A13 | API documentation | `docs/openapi.yaml`, `docs/EduSphere.postman_collection.json` | Swagger HTTP 200 | NOT STARTED | Specification and collection remain incomplete |
 | A14 | Cloud deployment | - | - | NOT STARTED | Message 4 |
 | A15 | Incident simulation/RCA | - | - | NOT STARTED | Message 4 |

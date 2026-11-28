@@ -1,0 +1,12 @@
+{
+  "info": {"name":"EduSphere API (partial)","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json","description":"Local examples. Set token and identifiers after logging in."},
+  "variable": [{"key":"baseUrl","value":"http://localhost:4000"},{"key":"token","value":""},{"key":"courseId","value":""},{"key":"attemptId","value":""}],
+  "auth":{"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]},
+  "item":[
+    {"name":"Login","request":{"method":"POST","auth":{"type":"noauth"},"header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"learner@edusphere.test\",\"password\":\"EduSphere123!\"}"},"url":"{{baseUrl}}/api/v1/auth/login"}},
+    {"name":"List courses","request":{"method":"GET","url":"{{baseUrl}}/api/v1/courses"}},
+    {"name":"Enroll","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"courseId\":\"{{courseId}}\"}"},"url":"{{baseUrl}}/api/v1/enrollments"}},
+    {"name":"Attempt questions","request":{"method":"GET","url":"{{baseUrl}}/api/v1/attempts/{{attemptId}}/questions"}},
+    {"name":"Submit MCQ answers","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"answers\":{\"q1\":\"A\"}}"},"url":"{{baseUrl}}/api/v1/attempts/{{attemptId}}/answers"}}
+  ]
+}

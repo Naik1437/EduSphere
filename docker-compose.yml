@@ -9,6 +9,7 @@ services:
       SERVICE_TOKEN: ${SERVICE_TOKEN:?Set a unique service token}
       ANALYTICS_URL: http://analytics:8002
       GRADING_URL: http://grading:8001
+      REDIS_URL: redis://redis:6379
     ports: ["127.0.0.1:4000:4000"]
     depends_on:
       postgres: {condition: service_healthy}
@@ -44,6 +45,7 @@ services:
     command: ["node", "dist/worker.js"]
     environment:
       REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgresql://edusphere_msg2:edusphere_msg2_local_only@postgres:5432/edusphere_msg2
     depends_on:
       redis: {condition: service_healthy}
   postgres:
