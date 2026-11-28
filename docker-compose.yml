@@ -1,0 +1,60 @@
+name: edusphere-message2
+services:
+  api:
+    build: {context: ., dockerfile: Dockerfile.api}
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://edusphere_msg2:edusphere_msg2_local_only@postgres:5432/edusphere_msg2
+      JWT_SECRET: ${JWT_SECRET:?Set a unique JWT_SECRET of at least 32 characters}
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  frontend:
+    build: {context: ./web}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+  grading:
+    build: {context: ./services/grading}
+    expose: ["8001"]
+  analytics:
+    build: {context: ./services/analytics}
+    expose: ["8002"]
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  worker:
+    build: {context: ., dockerfile: Dockerfile.api}
+    command: ["node", "dist/worker.js"]
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis: {condition: service_healthy}
+  postgres:
+    image: postgres:16-alpine
+    container_name: edusphere-msg2-postgres
+    environment:
+      POSTGRES_DB: edusphere_msg2
+      POSTGRES_USER: edusphere_msg2
+      POSTGRES_PASSWORD: edusphere_msg2_local_only
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - edusphere_msg2_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edusphere_msg2 -d edusphere_msg2"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  edusphere_msg2_pgdata:
+    name: edusphere_msg2_pgdata

@@ -1,0 +1,21 @@
+# EduSphere assessment evidence matrix
+
+Statuses: NOT STARTED, IMPLEMENTED, VERIFIED, BLOCKED, NOT APPLICABLE.
+
+| ID | Requirement | Implementation | Tests/evidence | Status | Risk / next action |
+|---|---|---|---|---|---|
+| A01 | Learner/author frontend | `web/app/page.tsx`, `web/app/globals.css` | prior frontend build | NOT STARTED | Only a partial prototype exists; real role workflows missing |
+| A02 | Core LMS APIs | `src/app.ts`, `src/domain/learning.ts` | `tests/api.test.ts`, PostgreSQL smoke | IMPLEMENTED | Core persistence verified; broader endpoint coverage pending |
+| A03 | Learning data model | `db/migrations/001_initial.sql` | migration inspection | IMPLEMENTED | Requires fresh DB migration |
+| A04 | Five roles and authorization | `src/middleware/auth.ts`, `src/domain/learning.ts` | `tests/postgres.integration.test.ts` | NOT STARTED | Partial implementation; token revocation and full resource authorization remain |
+| A05 | Python grading/content utilities | `services/grading/app.py` | 4 pytest tests, 10000 MCQ checks | NOT STARTED | Partial prototype; application integration and service authentication missing |
+| A06 | FastAPI analytics | `services/analytics/app.py` | 2 pytest tests, 10000 risk checks | NOT STARTED | Partial prototype; authentication and application integration missing |
+| A07 | Progress and assessment engine | `src/domain/learning.ts` | `tests/learning.test.ts` | IMPLEMENTED | Requires persistence, deadlines and re-evaluation integration |
+| A08 | EdTech integrations | - | - | NOT STARTED | Message 3 |
+| A09 | Docker LMS environment | `docker-compose.yml` | `edusphere-msg2-postgres`, isolated volume/port | IMPLEMENTED | Add frontend/API/Python worker services in Message 3 |
+| A10 | Git/content governance | `.github/PULL_REQUEST_TEMPLATE.md`, `.github/CODEOWNERS`, `docs/MIGRATION_REVIEW.md` | local file review | NOT STARTED | Independent review, branch protection and version history pending |
+| A11 | CI/CD | `.github/workflows/ci.yml` | local file review | NOT STARTED | Partial workflow; remote CI, container scans and release gates pending |
+| A12 | Workflow testing | `tests/*` | local security regression tests | NOT STARTED | Full workflow suite in Message 4 |
+| A13 | API documentation | `docs/openapi.yaml` | file inspection | IMPLEMENTED | Expand in Message 3 |
+| A14 | Cloud deployment | - | - | NOT STARTED | Message 4 |
+| A15 | Incident simulation/RCA | - | - | NOT STARTED | Message 4 |

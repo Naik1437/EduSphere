@@ -1,0 +1,2 @@
+import fs from 'node:fs/promises'; import path from 'node:path'; import { pool } from './pool.js';
+if(!pool) throw new Error('DATABASE_URL is required for migrations'); const dir=path.resolve('db/migrations'); for(const file of (await fs.readdir(dir)).filter(x=>x.endsWith('.sql')).sort()){await pool.query(await fs.readFile(path.join(dir,file),'utf8')); console.log(`applied ${file}`);} await pool.end();

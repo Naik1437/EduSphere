@@ -1,0 +1,57 @@
+name: EduSphere CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Upload backend test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: backend-coverage, path: coverage, if-no-files-found: ignore}
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {service: [grading, analytics]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt
+        working-directory: services/${{ matrix.service }}
+      - run: pytest -q --junitxml=results.xml
+        working-directory: services/${{ matrix.service }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'python-${{ matrix.service }}-results', path: 'services/${{ matrix.service }}/results.xml'}
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.api -t edusphere-api:ci .
+      - run: docker build -t edusphere-web:ci ./web
+      - run: docker build -t edusphere-grading:ci ./services/grading
+      - run: docker build -t edusphere-analytics:ci ./services/analytics
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --prefix web --omit=dev --audit-level=high

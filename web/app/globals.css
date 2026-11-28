@@ -1,0 +1,4 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#182230;font-family:Arial,sans-serif}button,input,select,textarea{font:inherit}.card{border:1px solid #e5e7eb;border-radius:14px;background:white;padding:20px;box-shadow:0 1px 2px #0000000a}.btn{border-radius:8px;background:#2563eb;color:white;padding:10px 14px;font-weight:600}.btn:disabled{opacity:.5}.field{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-top:6px}

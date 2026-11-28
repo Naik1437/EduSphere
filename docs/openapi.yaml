@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info: {title: EduSphere API, version: 0.1.0}
+servers: [{url: http://localhost:4000}]
+components: {securitySchemes: {bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}}}
+paths:
+  /health: {get: {responses: {'200': {description: OK}}}}
+  /api/v1/auth/register: {post: {responses: {'201': {description: Registered}, '400': {description: Invalid input}}}}
+  /api/v1/auth/login: {post: {responses: {'200': {description: Authenticated}, '401': {description: Invalid credentials}}}}
+  /api/v1/courses: {post: {security: [{bearerAuth: []}], responses: {'201': {description: Created}, '403': {description: Forbidden}}}}
+  /api/v1/enrollments: {post: {security: [{bearerAuth: []}], responses: {'201': {description: Enrolled}, '409': {description: Conflict}}}}
+  /api/v1/attempts: {post: {security: [{bearerAuth: []}], responses: {'201': {description: Started}, '409': {description: Attempt limit}}}}
+  /api/v1/attempts/{id}/submit: {post: {security: [{bearerAuth: []}], parameters: [{in: path, name: id, required: true, schema: {type: string}}], responses: {'200': {description: Submitted}}}}
+  /api/v1/attempts/{id}/grade: {post: {security: [{bearerAuth: []}], parameters: [{in: path, name: id, required: true, schema: {type: string}}], responses: {'200': {description: Graded}, '403': {description: Forbidden}}}}

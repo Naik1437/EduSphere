@@ -1,0 +1,1 @@
+-- Synthetic seed users are inserted by src/db/seed.ts.
