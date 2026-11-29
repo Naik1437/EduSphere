@@ -11,6 +11,8 @@ export function createApp(store:any=new LearningStore()) { const app=express(); 
  app.post('/api/v1/attempts/:id/submit',requireAuth,requireRoles('learner','administrator'),async(req,res)=>{try{res.json(await store.submitAttempt(String(req.params.id),req.user!.id));}catch(e){errors(res,e)}});
  app.post('/api/v1/attempts/:id/grade',requireAuth,requireRoles('assessor','administrator'),async(req,res)=>{try{const p=z.object({score:z.number().min(0).max(100),feedback:z.string().max(5000).default('')}).strict().parse(req.body);res.json(await store.gradeAttempt(String(req.params.id),req.user!.id,p.score,p.feedback,req.user!.role));}catch(e){errors(res,e)}});
  app.post('/api/v1/certificates',requireAuth,requireRoles('learner'),async(req,res)=>{try{const p=z.object({courseId:z.string().uuid()}).strict().parse(req.body);res.status(201).json(await store.issueCertificate(p.courseId,req.user!.id));}catch(e){errors(res,e)}});
+ app.get('/api/v1/certificates',requireAuth,requireRoles('learner'),async(req,res)=>{try{res.json(await store.listCertificates(req.user!.id));}catch(e){errors(res,e)}});
+ app.get('/api/v1/certificates/eligibility/:courseId',requireAuth,requireRoles('learner'),async(req,res)=>{try{res.json(await store.certificateEligibility(String(req.params.courseId),req.user!.id));}catch(e){errors(res,e)}});
  app.use('/api/v1',workflows);
  app.use('/api/v1',integrations);
  return app; }
