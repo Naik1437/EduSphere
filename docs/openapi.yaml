@@ -4,8 +4,12 @@ servers: [{url: http://localhost:4000}]
 components: {securitySchemes: {bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}}}
 paths:
   /health: {get: {responses: {'200': {description: OK}}}}
+  /ready: {get: {responses: {'200': {description: Ready}, '503': {description: Not ready}}}}
   /api/v1/auth/register: {post: {responses: {'201': {description: Registered}, '400': {description: Invalid input}}}}
   /api/v1/auth/login: {post: {responses: {'200': {description: Authenticated}, '401': {description: Invalid credentials}}}}
+  /api/v1/auth/refresh: {post: {requestBody: {required: true, content: {application/json: {example: {refreshToken: token}}}}, responses: {'200': {description: Refreshed}, '401': {description: Invalid or revoked refresh token}}}}
+  /api/v1/auth/revoke: {post: {requestBody: {required: true, content: {application/json: {example: {refreshToken: token}}}}, responses: {'204': {description: Revoked}, '400': {description: Invalid input}}}}
+  /api/v1/auth/issue-refresh: {post: {security: [{bearerAuth: []}], responses: {'201': {description: Refresh token issued}, '401': {description: Unauthorized}}}}
   /api/v1/courses: {get: {security: [{bearerAuth: []}], responses: {'200': {description: Visible courses}}}, post: {security: [{bearerAuth: []}], responses: {'201': {description: Created}, '403': {description: Forbidden}}}}
   /api/v1/enrollments: {post: {security: [{bearerAuth: []}], responses: {'201': {description: Enrolled}, '409': {description: Conflict}}}}
   /api/v1/attempts: {get: {security: [{bearerAuth: []}], responses: {'200': {description: Visible attempts and feedback}}}, post: {security: [{bearerAuth: []}], responses: {'201': {description: Started}, '409': {description: Attempt limit}}}}
@@ -20,6 +24,8 @@ paths:
   /api/v1/attempts/{id}/answers: {post: {security: [{bearerAuth: []}], parameters: [{in: path, name: id, required: true, schema: {type: string, format: uuid}}], requestBody: {required: true, content: {application/json: {example: {answers: {q1: A}}}}}, responses: {'200': {description: Graded}, '403': {description: Deadline passed}, '409': {description: Invalid state}, '503': {description: Grading unavailable}}}}
   /api/v1/attempts/{id}/assignment: {post: {security: [{bearerAuth: []}], parameters: [{in: path, name: id, required: true, schema: {type: string, format: uuid}}], requestBody: {required: true, content: {application/json: {example: {content: Example submission}}}}, responses: {'201': {description: Submitted}, '409': {description: Invalid state}}}}
   /api/v1/certificates: {post: {security: [{bearerAuth: []}], requestBody: {required: true, content: {application/json: {example: {courseId: 00000000-0000-4000-8000-000000000001}}}}, responses: {'201': {description: Certificate issued}, '403': {description: Not eligible}}}}
+  /api/v1/certificates/eligibility/{courseId}: {get: {security: [{bearerAuth: []}], parameters: [{in: path, name: courseId, required: true, schema: {type: string, format: uuid}}], responses: {'200': {description: Eligibility details}, '403': {description: Forbidden}}}}
+  /api/v1/webhooks/{provider}: {post: {parameters: [{in: path, name: provider, required: true, schema: {type: string}}, {in: header, name: x-webhook-secret, required: true, schema: {type: string}}, {in: header, name: x-idempotency-key, required: true, schema: {type: string}}], responses: {'202': {description: Accepted idempotently}, '401': {description: Unauthorized}}}}
   /api/v1/objects: {post: {security: [{bearerAuth: []}], responses: {'201': {description: Uploaded}, '503': {description: Storage unavailable}}}}
   /api/v1/sandbox/notifications: {post: {security: [{bearerAuth: []}], responses: {'202': {description: Local sandbox notification queued}, '403': {description: Forbidden}}}}
   /api/v1/courses/{id}/publish: {post: {security: [{bearerAuth: []}], parameters: [{in: path, name: id, required: true, schema: {type: string, format: uuid}}], responses: {'200': {description: Published}, '404': {description: Not found or not authorized}}}}

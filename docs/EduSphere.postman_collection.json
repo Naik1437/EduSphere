@@ -37,6 +37,17 @@
       }
     },
     {
+      "name": "GET /ready",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/ready",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
       "name": "POST /api/v1/auth/register",
       "request": {
         "method": "POST",
@@ -210,6 +221,25 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"courseId\": \"00000000-0000-4000-8000-000000000001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/v1/certificates/eligibility/{courseId}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/certificates/eligibility/:courseId"
+      }
+    },
+    {
+      "name": "POST /api/v1/webhooks/{provider}",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/webhooks/:provider",
+        "auth": {
+          "type": "noauth"
         }
       }
     },

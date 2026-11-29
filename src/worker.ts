@@ -11,6 +11,15 @@ const worker = new Worker('edusphere', async job => {
     await pool.query('INSERT INTO sandbox_notifications(user_id,kind,subject,body,idempotency_key) VALUES($1,$2,$3,$4,$5) ON CONFLICT(idempotency_key) DO NOTHING',[userId,kind,subject,body,idempotencyKey]);
     return { deliveredTo: 'local-sandbox' };
   }
+  if (job.name === 'webhook') {
+    if (!pool) throw new Error('DATABASE_URL is required');
+    const {eventId,provider}=job.data as {eventId:string;provider:string};
+    const event=await pool.query('SELECT id,status FROM webhook_events WHERE id=$1 AND provider=$2',[eventId,provider]);
+    if (!event.rowCount) throw new Error('WEBHOOK_NOT_FOUND');
+    if (event.rows[0].status==='processed') return { processed: true, replayed: true };
+    await pool.query("UPDATE webhook_events SET status='processed',attempts=attempts+1,processed_at=now(),last_error=NULL WHERE id=$1",[eventId]);
+    return { processed: true, provider };
+  }
   throw new Error(`Unsupported job type: ${job.name}`);
 }, { connection });
 worker.on('failed', (job, error) => console.error(JSON.stringify({ event: 'job_failed', jobId: job?.id, message: error.message })));
