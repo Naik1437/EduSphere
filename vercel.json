@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "web/",
+      "framework": "nextjs"
+    },
+    "api": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.api",
+      "bindings": [
+        { "type": "service", "service": "grading", "format": "url", "env": "GRADING_URL" },
+        { "type": "service", "service": "analytics", "format": "url", "env": "ANALYTICS_URL" }
+      ]
+    },
+    "grading": {
+      "root": "services/grading/",
+      "framework": "fastapi",
+      "entrypoint": "app:app"
+    },
+    "analytics": {
+      "root": "services/analytics/",
+      "framework": "fastapi",
+      "entrypoint": "app:app"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ],
+  "daemons": {
+    "worker": {
+      "root": ".",
+      "entrypoint": "Dockerfile.worker",
+      "command": ["node", "dist/worker.js"],
+      "instances": { "iad1": 1 }
+    }
+  }
+}
