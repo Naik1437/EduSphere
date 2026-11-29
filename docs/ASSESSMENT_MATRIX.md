@@ -1,5 +1,29 @@
 # EduSphere assessment evidence matrix
 
+## Submission update — 30 November 2026
+
+The original assessment PDF was reviewed. The table below is the historical implementation record; its percentages are provisional and several risks were written before deployment. The current evidence and remaining gaps are recorded here without replacing that history. “Local” tests do not establish cloud functionality.
+
+| ID | Assessment objectives and subrequirements | Evidence and remaining gap |
+|---|---|---|
+| A01 | Dashboard, catalog, lessons, assessments, assignments, course builder, reports, responsive/accessibility | `web/app/page.tsx`; local Playwright 9/9 previously reported; live frontend and learner login verified. Live end-to-end role journeys and accessibility coverage remain incomplete. |
+| A02 | Course hierarchy, enrollment, progress, attempts, submissions, grading, feedback, certificates | `src/app.ts`, `src/workflows.ts`; live authenticated reads succeed. Full live write workflows and error coverage unverified. |
+| A03 | Courses, topics, lessons, prerequisites, enrollments, progress, versions, attempts, submissions, rubrics, certificates; concurrency and transactions | `db/migrations/`; isolated PostgreSQL history/concurrency regressions recorded in prior matrix. Full integrity and reconciliation coverage remains. |
+| A04 | Role and resource authorization, ownership, enrollment, eligibility, attempt limits, certificates | `src/middleware/auth.ts`, `src/domain/learning.ts`; five live API logins and expected role-based read responses verified. Exhaustive resource-authorization matrix remains. |
+| A05 | MCQ, rubric, CSV, assignment metadata, certificate preparation; examples, validation and benchmark | `services/grading/`; local pytest 5 passed in prior evidence; grading CI job passed. Actual production grading integration unverified. |
+| A06 | Completion, learner progress, cohort performance, transparent at-risk indicators; examples and benchmark | `services/analytics/`; local pytest 3 passed and analytics CI job passed. Live API-to-analytics call unverified. |
+| A07 | Sequential unlocks, prerequisites, deadlines, attempt policy, grading state, re-evaluation, certificate eligibility | `src/domain/learning.ts`, `src/workflows.ts`; prior isolated PostgreSQL regression evidence. Full live journey and reconciliation unverified. |
+| A08 | Video/mock streaming, object storage, email/calendar and payment sandboxes; authentication, retries, idempotency | `src/integrations.ts`, `src/worker.ts`; local tests recorded. Video is mock; email/calendar/payment are simulated; cloud S3, Redis and worker processing unverified. |
+| A09 | Reproducible UI, API, Python, PostgreSQL, Redis and worker containers | Compose files and Dockerfiles; local stack evidence in `MESSAGE5_EVIDENCE.md`; image CI passed. Production worker health and reproducibility remain unverified. |
+| A10 | Reviewed branches, assessment versions, course history, protection and migration review | Migration 004, PR template, CODEOWNERS and migration checklist; main protection previously observed. Independent PR approval is unverified. |
+| A11 | Frontend/backend/Python checks, regressions, security scans, images, staging and controlled release | [CI run 46299241277](https://github.com/Naik1437/EduSphere/actions/runs/46299241277) passed seven jobs. Production audit job passed; staging and controlled release execution remain unverified. |
+| A12 | Grading, persistence, prerequisite bypass, attempt limits, duplicate submissions, certificate eligibility, enrollment conflicts | `tests/`, `e2e/roles.spec.ts`; prior isolated tests and Playwright 9/9 reported; CI browser job passed. Live end-to-end verification remains outstanding. |
+| A13 | Course hierarchy, enrollment, progress, attempts, submissions, grades, feedback, certificates, examples | `openapi.yaml`, `EduSphere.postman_collection.json`; live Swagger/OpenAPI HTTP 200. Complete examples/parity and collection execution unverified. |
+| A14 | Learner/instructor deployment, HTTPS, object storage, video, backups, monitoring, private database networking | Public HTTPS frontend, health, readiness, Swagger and OpenAPI returned 200. Cloud S3/video, backup restoration, monitoring and private database networking remain unverified. |
+| A15 | Incorrect grades, duplicate attempts, progress desynchronization, broken video, incorrect certificates; RCA | `INCIDENT_EXERCISES.md`, `tests/incidents.integration.test.ts`; five local synthetic exercises previously recorded. Production-style logs and complete recovery/RCA evidence remain incomplete. |
+
+The PDF also requires each assessment to have setup/design documentation, success and failure/authorization or boundary tests, safe validation/errors, demonstrable evidence and an explainable implementation. The submission guide links the available material; a recording or scheduled live demonstration and complete coverage evidence remain outstanding. It also calls for pagination, metrics, backup/restore and safe release evidence; do not assume these are complete.
+
 Statuses: NOT STARTED, IMPLEMENTED, VERIFIED, BLOCKED, NOT APPLICABLE.
 
 | ID | Requirement | Implementation | Tests/evidence | Status | Risk / next action |
