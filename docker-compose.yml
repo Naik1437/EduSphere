@@ -56,7 +56,7 @@ services:
       POSTGRES_USER: edusphere_msg2
       POSTGRES_PASSWORD: edusphere_msg2_local_only
     ports:
-      - "127.0.0.1:55432:5432"
+      - "127.0.0.1:${EDUSPHERE_PG_PORT:-55432}:5432"
     volumes:
       - edusphere_msg2_pgdata:/var/lib/postgresql/data
     healthcheck:
