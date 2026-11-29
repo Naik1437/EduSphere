@@ -1,0 +1,8 @@
+# Message 5 verification record
+
+- Browser: 5 Playwright role-login tests passed; one author-to-learner course/enrollment/lesson test passed; one learner-assignment-to-administrator-rubric test passed. The first author journey run timed out because the test used an unsuitable exact label locator; the locator was corrected and its rerun passed. Browser tests used local Edge and the running Compose services. They do not prove the remaining browser security and role workflows.
+- Incident exercises: 5 focused synthetic tests passed using PostgreSQL and the Python grading service on the private Docker network. See [incident exercises](INCIDENT_EXERCISES.md) for what was reproduced, recovered and not demonstrated.
+- Stack: PostgreSQL, API and Redis reported healthy; frontend, grading and analytics returned HTTP 200; worker container was running. These checks do not establish worker recovery, external integration, or cloud operation.
+- Documentation: OpenAPI YAML parses and generated Postman collection contains 33 request entries. Request schemas, examples and end-to-end collection execution remain incomplete; `/docs/` returned HTTP 200 locally.
+- Security: backend production image build reported zero npm production advisories in the preceding batch. Frontend production audit reported one high PostCSS and one moderate Next.js issue; a non-major override was incompatible, and upgrading Next across a major version was not forced. Development dependencies also have unresolved audit findings.
+- Cloud hosting, HTTPS, public DNS, private cloud database networking, production backup/restore, CI execution and release approval were not verified. Local backup/restore evidence is in [Message 4 evidence](MESSAGE4_EVIDENCE.md).

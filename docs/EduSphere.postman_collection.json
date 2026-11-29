@@ -1,12 +1,347 @@
 {
-  "info": {"name":"EduSphere API (partial)","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json","description":"Local examples. Set token and identifiers after logging in."},
-  "variable": [{"key":"baseUrl","value":"http://localhost:4000"},{"key":"token","value":""},{"key":"courseId","value":""},{"key":"attemptId","value":""}],
-  "auth":{"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]},
-  "item":[
-    {"name":"Login","request":{"method":"POST","auth":{"type":"noauth"},"header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"learner@edusphere.test\",\"password\":\"EduSphere123!\"}"},"url":"{{baseUrl}}/api/v1/auth/login"}},
-    {"name":"List courses","request":{"method":"GET","url":"{{baseUrl}}/api/v1/courses"}},
-    {"name":"Enroll","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"courseId\":\"{{courseId}}\"}"},"url":"{{baseUrl}}/api/v1/enrollments"}},
-    {"name":"Attempt questions","request":{"method":"GET","url":"{{baseUrl}}/api/v1/attempts/{{attemptId}}/questions"}},
-    {"name":"Submit MCQ answers","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"answers\":{\"q1\":\"A\"}}"},"url":"{{baseUrl}}/api/v1/attempts/{{attemptId}}/answers"}}
+  "info": {
+    "name": "EduSphere API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Set token and path parameters. Local sandbox calls do not use real providers."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/auth/register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/auth/register",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/auth/login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "GET /api/v1/courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/courses"
+      }
+    },
+    {
+      "name": "POST /api/v1/courses",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/courses"
+      }
+    },
+    {
+      "name": "POST /api/v1/enrollments",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/enrollments"
+      }
+    },
+    {
+      "name": "GET /api/v1/attempts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/attempts"
+      }
+    },
+    {
+      "name": "POST /api/v1/attempts",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/attempts"
+      }
+    },
+    {
+      "name": "POST /api/v1/attempts/{id}/submit",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/attempts/:id/submit"
+      }
+    },
+    {
+      "name": "POST /api/v1/attempts/{id}/grade",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/attempts/:id/grade"
+      }
+    },
+    {
+      "name": "GET /api/v1/courses/{id}/content",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/courses/:id/content"
+      }
+    },
+    {
+      "name": "POST /api/v1/courses/{id}/topics",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/courses/:id/topics"
+      }
+    },
+    {
+      "name": "POST /api/v1/topics/{id}/lessons",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/topics/:id/lessons"
+      }
+    },
+    {
+      "name": "GET /api/v1/lessons/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/lessons/:id"
+      }
+    },
+    {
+      "name": "POST /api/v1/lessons/{id}/complete",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/lessons/:id/complete"
+      }
+    },
+    {
+      "name": "GET /api/v1/attempts/{id}/questions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/attempts/:id/questions"
+      }
+    },
+    {
+      "name": "POST /api/v1/attempts/{id}/answers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/attempts/:id/answers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": {\n    \"q1\": \"A\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/attempts/{id}/assignment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/attempts/:id/assignment",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Example submission\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/certificates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/certificates",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseId\": \"00000000-0000-4000-8000-000000000001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/objects",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/objects"
+      }
+    },
+    {
+      "name": "POST /api/v1/sandbox/notifications",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sandbox/notifications"
+      }
+    },
+    {
+      "name": "POST /api/v1/courses/{id}/publish",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/courses/:id/publish"
+      }
+    },
+    {
+      "name": "POST /api/v1/courses/{id}/assessments",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/courses/:id/assessments"
+      }
+    },
+    {
+      "name": "POST /api/v1/courses/{id}/mcq-assessments",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/courses/:id/mcq-assessments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Quiz\",\n  \"passingScore\": 70,\n  \"maxAttempts\": 3,\n  \"questions\": [\n    {\n      \"id\": \"q1\",\n      \"prompt\": \"Select A\",\n      \"options\": [\n        \"A\",\n        \"B\"\n      ],\n      \"answer\": \"A\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/v1/courses/{id}/analytics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/courses/:id/analytics"
+      }
+    },
+    {
+      "name": "GET /api/v1/lessons/{id}/video",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/lessons/:id/video"
+      }
+    },
+    {
+      "name": "POST /api/v1/attempts/{id}/reevaluate",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/attempts/:id/reevaluate"
+      }
+    },
+    {
+      "name": "POST /api/v1/attempts/{id}/rubric-grade",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/attempts/:id/rubric-grade",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"scores\": {\n    \"quality\": 80,\n    \"evidence\": 90\n  },\n  \"weights\": {\n    \"quality\": 0.5,\n    \"evidence\": 0.5\n  },\n  \"feedback\": \"Good work\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/v1/objects/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/objects/:id"
+      }
+    },
+    {
+      "name": "POST /api/v1/sandbox/payments",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sandbox/payments"
+      }
+    },
+    {
+      "name": "POST /api/v1/sandbox/payments/{id}/confirm",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sandbox/payments/:id/confirm"
+      }
+    },
+    {
+      "name": "POST /api/v1/jobs/{id}/retry",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/jobs/:id/retry"
+      }
+    },
+    {
+      "name": "GET /api/v1/reports",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/reports"
+      }
+    }
   ]
 }

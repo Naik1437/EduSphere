@@ -8,3 +8,5 @@ __pycache__/
 .pytest_cache/
 *.pyc
 *.tsbuildinfo
+test-results/
+playwright-report/
