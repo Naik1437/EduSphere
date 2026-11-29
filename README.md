@@ -1,6 +1,8 @@
 # EduSphere
 
-EduSphere is an in-progress learning management assessment project. It is not ready for public or production deployment. PostgreSQL is the business system of record; the Node API applies authentication and workflow rules; FastAPI services calculate grades and analytics.
+EduSphere is a learning management assessment project. A public Vercel deployment is available for demonstration, but complete production readiness and several live integrations remain unverified. PostgreSQL is the business system of record; the Node API applies authentication and workflow rules; FastAPI services calculate grades and analytics.
+
+For the assessment submission, verified links, test evidence, security issue and limitations, see [Submission guide](docs/SUBMISSION.md) and the [assessment coverage matrix](docs/ASSESSMENT_MATRIX.md). The notes below include earlier local-development observations; where they differ, the submission guide records the newer verification and its limits.
 
 ## Local setup
 
@@ -75,4 +77,4 @@ Local S3rver, simulated payment/email/calendar, and a mock video do not establis
 
 Draft Caddy and production Compose files are not a verified release: configure a valid domain and HTTPS, private database access, TLS Redis, service credentials, storage, monitoring and off-host backup retention before any deployment. For backup, run `pg_dump -Fc` against the intended isolated database, store the artifact securely off host, and regularly restore into a separate empty database with `pg_restore --exit-on-error`; compare data and exercise the restored application. A local restore comparison is recorded in the evidence file, not a substitute for production backups.
 
-The user must select eligible free accounts, create a separate project/database and secrets, configure DNS and hosting, authorize repository publication if desired, record the demonstration, and submit the repository URL, live URLs, diagrams, API collection, test/CI results and known limitations. Vercel Hobby is for personal/non-commercial use; no cloud or private networking has been verified.
+The user must record the demonstration and submit the repository URL, live URLs, diagrams, API collection, test/CI results and known limitations. A public Vercel frontend and API are reachable; private database networking and the other cloud dependencies have not been independently verified. See [submission guide](docs/SUBMISSION.md).
