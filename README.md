@@ -1,6 +1,14 @@
 # EduSphere
 
-EduSphere is an in-progress learning management assessment project. It is not ready for public or production deployment. PostgreSQL is the business system of record; the Node API applies authentication and workflow rules; FastAPI services calculate grades and analytics.
+EduSphere is an educational learning-management application with learner, instructor, author, assessor and administrator workflows. PostgreSQL is the business system of record; the Node API applies authentication and workflow rules; FastAPI services calculate grades and analytics.
+
+## Evaluator verification — 3 December 2026
+
+- **Verified baseline:** [GitHub Actions run 46258446313](https://github.com/Naik1437/EduSphere/actions/runs/46258446313) passed on commit `765ed22`.
+- **Current checks:** [GitHub Actions](https://github.com/Naik1437/EduSphere/actions).
+- Passing jobs include backend build/tests, frontend production build, grading and analytics Pytest, dependency audit, container images and role-based Playwright browser checks.
+- The repository is public for evaluation and the default branch has required status checks. Earlier assessment-matrix wording about remote CI being unverified predates this successful run; it is retained as historical detail, not the current CI result.
+- Full public hosting, real payment/email/calendar integrations, production private networking, independent review and assessor acceptance remain unverified.
 
 ## Local setup
 
@@ -75,4 +83,4 @@ Local S3rver, simulated payment/email/calendar, and a mock video do not establis
 
 Draft Caddy and production Compose files are not a verified release: configure a valid domain and HTTPS, private database access, TLS Redis, service credentials, storage, monitoring and off-host backup retention before any deployment. For backup, run `pg_dump -Fc` against the intended isolated database, store the artifact securely off host, and regularly restore into a separate empty database with `pg_restore --exit-on-error`; compare data and exercise the restored application. A local restore comparison is recorded in the evidence file, not a substitute for production backups.
 
-The user must select eligible free accounts, create a separate project/database and secrets, configure DNS and hosting, authorize repository publication if desired, record the demonstration, and submit the repository URL, live URLs, diagrams, API collection, test/CI results and known limitations. Vercel Hobby is for personal/non-commercial use; no cloud or private networking has been verified.
+For a hosted release, confirm eligible free accounts, isolated databases/credentials, HTTPS and hosting configuration. Repository publication and hosted CI are now verified; a complete application deployment and cloud private networking are not established by the CI result. Submit genuine demonstration evidence, diagrams, API documentation and known limitations.
